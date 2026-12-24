@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verifikasi Keamanan</title>
+    <link rel="icon" type="image/x-icon" href="https://imagevault.ink/nasaid/verif-usia.png" />
+    <link rel="apple-touch-icon" href="https://imagevault.ink/nasaid/verif-usia.png">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <style>
+        html, body { height: 100%; }
+        body {
+            background: #05070d;
+            background-image:
+                radial-gradient(ellipse 80% 50% at 50% -20%, rgba(56, 189, 248, 0.18), transparent),
+                radial-gradient(ellipse 60% 50% at 80% 110%, rgba(139, 92, 246, 0.15), transparent),
+                radial-gradient(ellipse 60% 50% at 0% 100%, rgba(34, 197, 94, 0.08), transparent);
+        }
+
+        /* Grid halus di background */
+        .bg-grid {
+            background-image:
+                linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+            background-size: 44px 44px;
+            mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 40%, transparent 100%);
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .animate-spin-custom { animation: spin 0.9s linear infinite; }
+
+        /* Efek garis berjalan di border kartu */
+        @keyframes borderFlow {
+            0%   { background-position: 0% 50%; }
+            50%  { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .card-border {
+            background: linear-gradient(120deg,
+                rgba(56, 189, 248, 0.5),
+                rgba(139, 92, 246, 0.4),
+                rgba(56, 189, 248, 0.05),
+                rgba(139, 92, 246, 0.5));
+            background-size: 300% 300%;
+            animation: borderFlow 8s ease infinite;
+        }
+
+        /* Denyut lembut pada ikon */
+        @keyframes pulseRing {
+            0%   { transform: scale(0.9); opacity: 0.7; }
+            70%  { transform: scale(1.6); opacity: 0; }
+            100% { transform: scale(1.6); opacity: 0; }
+        }
+        .pulse-ring::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            border: 1px solid rgba(56, 189, 248, 0.5);
+            animation: pulseRing 2.6s ease-out infinite;
+        }
+
+        /* Partikel mengambang */
+        .float-dot {
+            position: absolute;
+            border-radius: 9999px;
+            background: rgba(125, 211, 252, 0.5);
+            filter: blur(1px);
+            animation: floatUp linear infinite;
+        }
+        @keyframes floatUp {
+            from { transform: translateY(0) scale(1); opacity: 0; }
+            10%  { opacity: 1; }
+            90%  { opacity: 1; }
+            to   { transform: translateY(-140px) scale(0.4); opacity: 0; }
+        }
+
+        /* Tombol dengan kilau bergerak */
+        .btn-shine::before {
+            content: "";
+            position: absolute;
+            top: 0; left: -80%;
+            width: 60%; height: 100%;
+            background: linear-gradient(100deg, transparent, rgba(255,255,255,0.35), transparent);
+            transform: skewX(-20deg);
+            transition: left 0.55s ease;
+        }
+        .btn-shine:hover::before { left: 130%; }
+    </style>
+</head>
+
+<body class="min-h-screen flex items-center justify-center p-4 font-sans text-slate-100 relative overflow-hidden">
+
+    <!-- Background grid -->
+    <div class="absolute inset-0 bg-grid pointer-events-none"></div>
+
+    <!-- Partikel dekoratif -->
+    <div class="absolute inset-0 pointer-events-none" id="particles"></div>
+
+    <!-- Kartu utama -->
+    <div class="relative w-full max-w-md rounded-[28px] p-[1.5px] card-border shadow-[0_30px_80px_-20px_rgba(2,132,199,0.35)]">
+
+        <div class="relative rounded-[26.5px] bg-slate-950/85 backdrop-blur-2xl p-8 text-center overflow-hidden">
+
+            <!-- Aksen cahaya dalam kartu -->
+            <div class="absolute -top-28 -left-20 w-56 h-56 bg-sky-500/15 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-28 -right-20 w-56 h-56 bg-violet-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+            <!-- Ikon -->
+            <div class="relative w-24 h-24 mx-auto mb-7">
+                <div class="pulse-ring absolute inset-0 rounded-full"></div>
+                <div class="absolute inset-0 rounded-full bg-gradient-to-br from-sky-400/25 via-sky-500/10 to-violet-500/20 border border-sky-300/30 flex items-center justify-center text-sky-300 shadow-[0_0_35px_-5px_rgba(56,189,248,0.5)]">
+                    <svg class="w-11 h-11" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Badge kecil -->
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-400/10 border border-sky-400/25 text-[11px] font-medium tracking-wide text-sky-300 mb-4">
+                <span class="relative flex h-2 w-2">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-sky-400"></span>
+                </span>
+                KONEKSI AMAN
+            </div>
+
+            <h1 class="text-[26px] font-bold tracking-tight text-white leading-tight mb-3">
+                Verifikasi Keamanan
+            </h1>
+
+            <p class="text-slate-400 text-sm leading-relaxed mb-8 max-w-xs mx-auto">
+                Tekan tombol di bawah untuk melanjutkan ke halaman tujuan Anda.
+                Proses ini hanya memerlukan beberapa detik.
+            </p>
+
+            <!-- Tombol -->
+            <button
+                id="verifyBtn"
+                onclick="submitCaptcha()"
+                class="btn-shine group relative w-full py-4 px-6 rounded-2xl font-semibold text-white overflow-hidden
+                       bg-gradient-to-r from-sky-600 via-blue-600 to-indigo-600
+                       hover:from-sky-500 hover:via-blue-500 hover:to-indigo-500
+                       active:scale-[0.98] transition-all duration-200
+                       shadow-lg shadow-blue-900/40 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed
+                       flex items-center justify-center gap-3">
+
+                <span id="btnText" class="tracking-wide">Lanjutkan Sekarang</span>
+
+                <svg id="btnArrow" class="w-5 h-5 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                </svg>
+
+                <svg id="btnSpinner" class="w-5 h-5 animate-spin-custom hidden" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+                </svg>
+            </button>
+
+            <!-- Info bawah -->
+            <div class="mt-7 pt-5 border-t border-slate-800/70">
+                <p class="text-[11px] text-slate-500 leading-relaxed">
+                    Koneksi Anda terenkripsi &amp; dilindungi.
+                    <br>
+                    <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer"
+                        class="text-slate-400 hover:text-sky-400 transition-colors">Privasi</a>
+                    <span class="mx-1 text-slate-600">•</span>
+                    <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer"
+                        class="text-slate-400 hover:text-sky-400 transition-colors">Ketentuan</a>
+                </p>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================
+           KONFIGURASI — UBAH DI SINI
+           ========================================================= */
+        // URL tujuan setelah tombol diklik
+        const REDIRECT_URL = "https://boneka-beruang.vercel.app/";   // <-- GANTI DENGAN URL ANDA
+
+        // Isi reCAPTCHA site key Anda sendiri (biarkan kosong "" untuk mematikan)
+        const RECAPTCHA_SITE_KEY = "6Lc1FEQuAAAAABAEMp2v-wpmQuUMc298XDgJtaUt";
+        const RECAPTCHA_ACTION = "verify";
+
+        /* =========================================================
+           LOGIKA
+           ========================================================= */
+        function setButtonLoading(isLoading) {
+            const btn = document.getElementById("verifyBtn");
+            const btnText = document.getElementById("btnText");
+            const btnArrow = document.getElementById("btnArrow");
+            const btnSpinner = document.getElementById("btnSpinner");
+
+            btn.disabled = isLoading;
+
+            if (isLoading) {
+                btnText.innerText = "Memverifikasi...";
+                btnArrow.classList.add("hidden");
+                btnSpinner.classList.remove("hidden");
+            } else {
+                btnText.innerText = "Lanjutkan Sekarang";
+                btnArrow.classList.remove("hidden");
+                btnSpinner.classList.add("hidden");
+            }
+        }
+
+        function submitCaptcha() {
+            setButtonLoading(true);
+
+            // Jika reCAPTCHA tidak dikonfigurasi, langsung redirect
+            if (!RECAPTCHA_SITE_KEY || typeof grecaptcha === "undefined") {
+                goToRedirect();
+                return;
+            }
+
+            grecaptcha.ready(async function () {
+                try {
+                    const token = await grecaptcha.execute(
+                        RECAPTCHA_SITE_KEY,
+                        { action: RECAPTCHA_ACTION }
+                    );
+
+                    // Opsional: verifikasi token di server (verify.php)
+                    const response = await fetch("verify.php", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ token })
+                    }).catch(() => null);
+
+                    if (response && response.ok) {
+                        const data = await response.json().catch(() => null);
+                        if (data && data.success) {
+                            goToRedirect(data.redirect || REDIRECT_URL);
+                            return;
+                        }
+                    }
+
+                    // Fallback: tetap lanjut ke URL Anda
+                    goToRedirect();
+
+                } catch (error) {
+                    console.error(error);
+                    goToRedirect(); // tetap lanjutkan agar pengguna tidak tertahan
+                }
+            });
+        }
+
+        function goToRedirect(url) {
+            document.getElementById("btnText").innerText = "Berhasil! Mengalihkan...";
+            window.location.href = url || REDIRECT_URL;
+        }
+
+        /* =========================================================
+           Partikel dekoratif
+           ========================================================= */
+        (function createParticles() {
+            const wrap = document.getElementById("particles");
+            const count = 18;
+            for (let i = 0; i < count; i++) {
+                const dot = document.createElement("span");
+                dot.className = "float-dot";
+                const size = Math.random() * 4 + 2;
+                dot.style.width = size + "px";
+                dot.style.height = size + "px";
+                dot.style.left = Math.random() * 100 + "%";
+                dot.style.bottom = Math.random() * 60 + "%";
+                dot.style.opacity = Math.random() * 0.4 + 0.15;
+                dot.style.animationDuration = (Math.random() * 8 + 6) + "s";
+                dot.style.animationDelay = (Math.random() * 6) + "s";
+                wrap.appendChild(dot);
+            }
+        })();
+    </script>
+
+</body>
+</html>
